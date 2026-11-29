@@ -98,7 +98,9 @@ def read_root():
         "message": "MedRAG API — Clinical Intelligence",
         "version": app.version,
         "settings": {
-            "llm": config.MODEL_STRONG, "llm_fast": config.MODEL_FAST,
+            "llm_backend": config.LLM_BACKEND,                # active generation backend ("groq" or "ollama")
+            "llm_answer_model": config.active_answer_model(), # active generation model name
+            "llm": config.active_answer_model(), "llm_fast": config.MODEL_FAST,
             "reranker": config.RERANKER_MODEL if config.RERANK_ENABLED else None,
             "relevance_threshold": config.RELEVANCE_THRESHOLD,
             "grounding_check": config.GROUNDING_CHECK,

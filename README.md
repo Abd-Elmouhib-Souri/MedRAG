@@ -45,7 +45,7 @@ End-to-end time per question on the 32 dev questions (nearest-rank percentiles; 
 | Search: ChromaDB + BM25 + bge reranker (local CPU) | 1.25 s | 2.62 s |
 | LLM: rewrite + answer + grounding judge (Groq API, network included) | 2.75 s | 7.75 s |
 
-Machine: Intel Core i5-13450HX (16 logical cores), 39.7 GB RAM, **CPU only (no GPU)**, Windows 11, Python 3.11, torch 2.14.1+cpu. LLMs: `openai/gpt-oss-120b` (answer) and `openai/gpt-oss-20b` (rewrite, judge) on Groq. Answered questions alone: p50 5.48 s (refused ones skip the answer and the judge). Full output: [`eval/RESULTS_dev_latency.md`](eval/RESULTS_dev_latency.md).
+Machine: Intel Core i5-13450HX (16 logical cores), 39.7 GB RAM, embeddings and reranker on CPU via torch 2.14.1+cpu (the machine also has an NVIDIA GeForce RTX 3050 6 GB Laptop GPU, not used by those measurements), Windows 11, Python 3.11. LLMs: `openai/gpt-oss-120b` (answer) and `openai/gpt-oss-20b` (rewrite, judge) on Groq. Answered questions alone: p50 5.48 s (refused ones skip the answer and the judge). Full output: [`eval/RESULTS_dev_latency.md`](eval/RESULTS_dev_latency.md).
 
 Indexed corpus (`python -m scripts.corpus_stats`; document = one PDF, page = a page that produced at least one chunk, chunk = 600 characters):
 
@@ -70,6 +70,25 @@ It was evaluated on **17 new dev questions committed before the fix** (`eval/que
 | Latency p50 (search p50) | 3.77 s (1.54 s) | 6.54 s (3.03 s) |
 
 Paired on the same questions: 6 went from wrong to right, 0 from right to wrong (exact McNemar p ≈ 0.03, a small-sample signal, not a general claim). No regression on the 32 dev questions: 18/20 correct and 12/12 refused, with and without expansion, same two errors. Costs, stated plainly: about +1.5 s of search on questions that name a class (one more query for the reranker), and one trap now passes the gate and is refused only by the LLM, so the gate's margin is smaller. The remaining error (*"bêta-2 agoniste de longue durée"*) retrieves the right page but the LLM refuses. **The held-out test set cannot measure this fix** (it revealed the problem, and the table was written knowing it); a new test set is needed. Expansion is on by default; set `DRUG_CLASS_EXPANSION=false` to reproduce the test-set configuration.
+
+### Local generation with Ollama (optional)
+
+Set `LLM_BACKEND=ollama` (default: `groq`) and `OLLAMA_MODEL=llama3.2` or `qwen2.5:3b` after pulling the model locally (`ollama pull llama3.2`, `ollama pull qwen2.5:3b`; `OLLAMA_BASE_URL=http://localhost:11434`, `OLLAMA_NUM_CTX=4096`, `OLLAMA_TIMEOUT=300`). Only the generation step (`kind="strong"`) switches to Ollama; query rewriting and the grounding judge (`kind="fast"`) stay on Groq (`openai/gpt-oss-20b`) so retrieval and verification remain identical across backends. Patient-card extraction (`app/patient_summary.py`) and multi-patient comparison (`query_compare`) also use `kind="strong"` and are not evaluated by this benchmark.
+
+Protocol: frozen held-out test set (`eval/questions_test.json`, SHA-256 `B2C651F7CB917698B1CD8FC191D800996A72B4AB0B4C18575382D5CFFBD80719` verified before and after), run once per backend on 29 Nov 2026 with the same configuration (`--threshold 0.0034 --drug-classes off --sleep 3`, same system prompt and refusal sentence, Groq judge `openai/gpt-oss-20b`), with Groq (`openai/gpt-oss-120b`) re-run on the same day as reference. Full outputs: [`eval/results_test_groq_rerun.json`](eval/results_test_groq_rerun.json), [`eval/results_test_ollama_llama32.json`](eval/results_test_ollama_llama32.json), [`eval/results_test_ollama_qwen25_3b.json`](eval/results_test_ollama_qwen25_3b.json), and `python -m scripts.wilson`.
+
+| Backend | Generation model | Correct x/11 (95% Wilson CI) | Refusals x/8 (gate / LLM, 95% Wilson CI) | Invented | Grounded by judge | Latency p50 / p95 | of which LLM p50 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `groq` | `openai/gpt-oss-120b` | 10/11 (91%, CI 62–98%) | 8/8 (8 gate / 0 LLM, CI 68–100%) | 0/8 | 10/10 (100%) | 3.01 s / 7.97 s | 1.45 s |
+| `ollama` | `llama3.2` | 7/11 (64%, CI 35–85%) | 8/8 (8 gate / 0 LLM, CI 68–100%) | 0/8 | 6/8 (75%) | 4.58 s / 6.62 s | 3.03 s |
+| `ollama` | `qwen2.5:3b` | 9/11 (82%, CI 52–95%) | 8/8 (8 gate / 0 LLM, CI 68–100%) | 0/8 | 8/10 (80%) | 4.76 s / 6.39 s | 3.40 s |
+
+- All 8 out-of-scope refusals on the test set are performed by the relevance gate before the LLM is called: the "Refusals" and "Invented" columns therefore do not measure the local generation model.
+- $n = 11$ answerable questions: no difference between backends is statistically significant (paired exact two-sided McNemar test against `test_groq_rerun`: $p = 0.25$ for `llama3.2` with 3 discordant pairs against 0, and $p = 1.00$ for `qwen2.5:3b` with 1 discordant pair against 0).
+- The ranking between the two local models reverses between the 32-question dev set (`llama3.2` 15/20 = 75%, `qwen2.5:3b` 13/20 = 65%) and the 19-question test set (`qwen2.5:3b` 9/11 = 82%, `llama3.2` 7/11 = 64%).
+- Observed 3B failure modes on the test set: a rephrased refusal not matching the fixed refusal string (`llama3.2` on question 8/19: *"Il ne est pas précisé dans les documents fournis le statin spécifique que le patient prend."*) and a non-answer (`qwen2.5:3b` on question 11/19: *"Information trouvée dans le document: [Page 1]"*).
+- Answer accuracy checks whether the expected term appears in the answer, whereas groundedness is evaluated by an LLM judge (`openai/gpt-oss-20b`): the two can disagree (on question 2/19, both local models output `"2021"` and are scored as correct, while the judge flags `"2021"` for `llama3.2` and `"Information trouvée dans le document [1]."` for `qwen2.5:3b` as unsupported).
+- Hardware placement: Ollama loaded each local model completely in VRAM on the NVIDIA GeForce RTX 3050 6 GB Laptop GPU (`size_vram = size` in `/api/ps`: 2,561,000,078 bytes for `llama3.2:latest`, 2,163,568,803 bytes for `qwen2.5:3b`, `context_length = 4096`), while embeddings and the cross-encoder reranker ran on CPU (`torch 2.14.1+cpu`); Groq latency includes network round-trips.
 
 ---
 
@@ -236,7 +255,7 @@ tests/                  # pytest suite (offline)
 
 ## Limitations
 
-- **Small, fictional benchmark** (4 records, 51 questions). The confidence intervals are wide, and the results do not transfer to real clinical data without a proper study.
+- **Small, fictional benchmark** (4 records, 68 questions across 3 files: 32 dev, 17 dev_classes, 19 held-out test). The confidence intervals are wide, and the results do not transfer to real clinical data without a proper study.
 - **Vocabulary gaps remain.** The drug-class table is small, hand-written and only evaluated on dev questions (see above); a class it does not list falls back to the old behaviour. Other synonyms are not covered (dev error: *"inhalateur de secours"* vs *"Traitement de crise : Salbutamol"*). Future work: a standard ontology (e.g. ATC classes) and a new held-out test set.
 - **Latency on long records is not measured**: the benchmark and demo records have 3–4 chunks each.
 - A rewrite that only changes punctuation (*"départ ?"* → *"départ?"*) is treated as a second query, so the reranker works twice (about +1 s, visible in the latency run). Not yet optimised. `RERANK_TOP_N` (8) caps the cross-encoder cost, which is about 0.3 s per (question, chunk) pair for bge on a laptop CPU.

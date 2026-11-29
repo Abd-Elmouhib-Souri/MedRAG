@@ -19,13 +19,31 @@ NOT_FOUND_ANSWER = "Information non trouvée dans les documents fournis."
 
 def get_llm(kind: str = "strong"):
     """
-    Return a Groq chat model.
+    Return the chat model for the requested role.
 
-    kind="fast"   -> small model for query rewriting and groundedness checks
-    kind="strong" -> large model for the clinical answer
+    kind="fast"   -> small Groq model for query rewriting and groundedness checks (always Groq)
+    kind="strong" -> generation model: Groq (LLM_BACKEND="groq") or local Ollama (LLM_BACKEND="ollama")
     """
+    # Validate the configured backend upfront so typos fail loudly instead of falling back silently.
+    backend = (config.LLM_BACKEND or "").strip().lower()
+    if backend not in {"groq", "ollama"}:
+        raise ValueError(f"Unknown LLM_BACKEND={config.LLM_BACKEND!r}; expected 'groq' or 'ollama'")
+
+    # Only generation ("strong") switches to Ollama; "fast" (rewrite + judge) stays on Groq.
+    if kind != "fast" and backend == "ollama":
+        from langchain_ollama import ChatOllama  # lazy import: not needed in offline unit tests
+
+        return ChatOllama(
+            model=config.OLLAMA_MODEL,
+            base_url=config.OLLAMA_BASE_URL,
+            temperature=0.0,                              # deterministic answers for clinical use
+            num_ctx=config.OLLAMA_NUM_CTX,                # explicit context window to prevent silent truncation
+            client_kwargs={"timeout": config.OLLAMA_TIMEOUT},  # forwarded to the underlying httpx client
+        )
+
     from langchain_groq import ChatGroq  # lazy import: not needed in tests
 
+    # GROQ_API_KEY is checked only when actually building a ChatGroq instance.
     api_key = os.getenv("GROQ_API_KEY")
     if not api_key or api_key.startswith("gsk_your"):
         raise ValueError("GROQ_API_KEY is missing or still the placeholder in .env")

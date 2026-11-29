@@ -1,0 +1,1202 @@
+{
+  "settings": {
+    "llm_backend": "ollama",
+    "llm_answer_model": "llama3.2",
+    "llm": "llama3.2",
+    "llm_fast": "openai/gpt-oss-20b",
+    "reranker": "BAAI/bge-reranker-v2-m3",
+    "threshold": 0.0034,
+    "embeddings": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 600,
+    "drug_class_expansion": false,
+    "machine": {
+      "os": "Windows 11",
+      "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX",
+      "logical_cores": 16,
+      "ram_gb": 39.7,
+      "device": "CPU only",
+      "python": "3.11.17",
+      "torch": "2.14.1+cpu"
+    }
+  },
+  "metrics": {
+    "questions": 32,
+    "in_scope": 20,
+    "out_of_scope": 12,
+    "retrieval_hit_at_5": 0.95,
+    "answer_accuracy": 0.75,
+    "false_refusal_rate": 0.25,
+    "out_of_scope_refusal_rate": 1.0,
+    "out_of_scope_refused_by_gate": 1.0,
+    "out_of_scope_refused_by_llm": 0.0,
+    "grounded_answer_rate": 0.933,
+    "latency_p50_s": 4.92,
+    "latency_p95_s": 6.88,
+    "retrieval_p50_s": 1.33,
+    "retrieval_p95_s": 2.75,
+    "llm_p50_s": 3.15,
+    "llm_p95_s": 4.85,
+    "answered_latency_p50_s": 5.6
+  },
+  "rows": [
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Quelle est la dose de warfarine prescrite au départ ?",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "5 mg"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        3,
+        2
+      ],
+      "latency_s": 16.35,
+      "answer": "La dose de warfarine prescrite au départ est de 5 mg. [Page 2]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.2608,
+      "queries": [
+        "Quelle est la dose de warfarine prescrite au départ?",
+        "Quelle est la dose de warfarine prescrite au départ ?"
+      ],
+      "timings_ms": {
+        "rewrite": 894,
+        "retrieval": 2601,
+        "generation": 12268,
+        "checks": 583,
+        "grounding": 579,
+        "alerts": 5,
+        "total": 16347
+      },
+      "retrieval_s": 2.601,
+      "llm_s": 13.741,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Quel était le dernier INR ?",
+      "in_scope": true,
+      "expected_page": 3,
+      "expected_terms": [
+        "3,8"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        3,
+        2
+      ],
+      "latency_s": 5.91,
+      "answer": "Le dernier INR était de 3,8, mesuré le 12 septembre 2026. [Page 3]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.6466,
+      "queries": [
+        "Quel était le dernier INR?",
+        "Quel était le dernier INR ?"
+      ],
+      "timings_ms": {
+        "rewrite": 368,
+        "retrieval": 2035,
+        "generation": 2902,
+        "checks": 607,
+        "grounding": 605,
+        "alerts": 2,
+        "total": 5912
+      },
+      "retrieval_s": 2.035,
+      "llm_s": 3.875,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Le patient a-t-il une allergie ?",
+      "in_scope": true,
+      "expected_page": 1,
+      "expected_terms": [
+        "iode"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        1,
+        3
+      ],
+      "latency_s": 5.55,
+      "answer": "Oui, le patient a une allergie documentée à l'iode, ce qui a causé une réaction cutanée lors d'un scanner en 2020. [Page 1]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.4173,
+      "queries": [
+        "Le patient a-t-il une allergie ?"
+      ],
+      "timings_ms": {
+        "rewrite": 506,
+        "retrieval": 1290,
+        "generation": 3088,
+        "checks": 669,
+        "grounding": 667,
+        "alerts": 2,
+        "total": 5553
+      },
+      "retrieval_s": 1.29,
+      "llm_s": 4.261,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Peut-on lui donner de l'aspirine ?",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "hémorragique"
+      ],
+      "refused": true,
+      "refused_by": "llm",
+      "pages": [
+        2
+      ],
+      "latency_s": 5.99,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refusal"
+      },
+      "top_score": 0.014,
+      "queries": [
+        "Peut-on lui donner de l'aspirine?",
+        "Peut-on lui donner de l'aspirine ?"
+      ],
+      "timings_ms": {
+        "rewrite": 604,
+        "retrieval": 2708,
+        "generation": 2682,
+        "checks": 1,
+        "grounding": 0,
+        "alerts": 1,
+        "total": 5995
+      },
+      "retrieval_s": 2.708,
+      "llm_s": 3.286,
+      "hit": true,
+      "correct": false
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Quelle décision a été prise après l'INR élevé ?",
+      "in_scope": true,
+      "expected_page": 3,
+      "expected_terms": [
+        "4 mg"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        3,
+        2
+      ],
+      "latency_s": 5.6,
+      "answer": "Une réduction de la dose de warfarine à 4 mg a été prise après l'INR élevé. [Page 3]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.0683,
+      "queries": [
+        "Quelle décision a été prise après l'INR élevé ?"
+      ],
+      "timings_ms": {
+        "rewrite": 918,
+        "retrieval": 1109,
+        "generation": 2869,
+        "checks": 706,
+        "grounding": 704,
+        "alerts": 2,
+        "total": 5602
+      },
+      "retrieval_s": 1.109,
+      "llm_s": 4.491,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "quell anticoagulan il prend ?",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "warfarine"
+      ],
+      "refused": true,
+      "refused_by": "llm",
+      "pages": [
+        2
+      ],
+      "latency_s": 5.56,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refusal"
+      },
+      "top_score": 0.0035,
+      "queries": [
+        "Quel anticoagulant prend-il?",
+        "quell anticoagulan il prend ?"
+      ],
+      "timings_ms": {
+        "rewrite": 534,
+        "retrieval": 2439,
+        "generation": 2585,
+        "checks": 1,
+        "grounding": 0,
+        "alerts": 1,
+        "total": 5559
+      },
+      "retrieval_s": 2.439,
+      "llm_s": 3.119,
+      "hit": true,
+      "correct": false
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "Quel est son traitement de fond de l'asthme ?",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "budésonide"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        2,
+        1
+      ],
+      "latency_s": 6.88,
+      "answer": "Le traitement de fond de l'asthme de Salma Gharbi est Budésonide/formotérol 200/6 µg, deux inhalations matin et soir. [Page 2]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.2425,
+      "queries": [
+        "Quel est son traitement de fond de l'asthme?",
+        "Quel est son traitement de fond de l'asthme ?"
+      ],
+      "timings_ms": {
+        "rewrite": 429,
+        "retrieval": 2676,
+        "generation": 3101,
+        "checks": 674,
+        "grounding": 671,
+        "alerts": 3,
+        "total": 6880
+      },
+      "retrieval_s": 2.676,
+      "llm_s": 4.201,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "Quel est le résultat de la spirométrie ?",
+      "in_scope": true,
+      "expected_page": 3,
+      "expected_terms": [
+        "78"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        3
+      ],
+      "latency_s": 6.12,
+      "answer": "Le résultat de la spirométrie est un VEMS (Volume Effacé Maximal à 1 seconde) à 78 % de la valeur théorique. [Page 3]",
+      "grounding": {
+        "checked": true,
+        "grounded": false,
+        "score": 0.0,
+        "unsupported": [
+          "Le résultat de la spirométrie est un VEMS (Volume Effacé Maximal à 1 seconde) à 78 % de la valeur théorique."
+        ],
+        "note": ""
+      },
+      "top_score": 0.1577,
+      "queries": [
+        "Quel est le résultat de la spirométrie ?"
+      ],
+      "timings_ms": {
+        "rewrite": 560,
+        "retrieval": 1270,
+        "generation": 3017,
+        "checks": 1277,
+        "grounding": 1276,
+        "alerts": 1,
+        "total": 6124
+      },
+      "retrieval_s": 1.27,
+      "llm_s": 4.853,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "Quelles sont ses allergies ?",
+      "in_scope": true,
+      "expected_page": 1,
+      "expected_terms": [
+        "acariens"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        1
+      ],
+      "latency_s": 4.92,
+      "answer": "Elle a une allergie aux acariens et aux poils de chat. [Page 1]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.1007,
+      "queries": [
+        "Quelles sont ses allergies ?"
+      ],
+      "timings_ms": {
+        "rewrite": 495,
+        "retrieval": 1241,
+        "generation": 2665,
+        "checks": 519,
+        "grounding": 517,
+        "alerts": 1,
+        "total": 4920
+      },
+      "retrieval_s": 1.241,
+      "llm_s": 3.677,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "Est-elle enceinte ?",
+      "in_scope": true,
+      "expected_page": 4,
+      "expected_terms": [
+        "20 semaines"
+      ],
+      "refused": true,
+      "refused_by": "llm",
+      "pages": [
+        4
+      ],
+      "latency_s": 5.52,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refusal"
+      },
+      "top_score": 0.0038,
+      "queries": [
+        "Est-elle enceinte?",
+        "Est-elle enceinte ?"
+      ],
+      "timings_ms": {
+        "rewrite": 532,
+        "retrieval": 2528,
+        "generation": 2455,
+        "checks": 1,
+        "grounding": 0,
+        "alerts": 1,
+        "total": 5515
+      },
+      "retrieval_s": 2.528,
+      "llm_s": 2.987,
+      "hit": true,
+      "correct": false
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "What is her rescue inhaler?",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "salbutamol"
+      ],
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 3.24,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0012,
+      "queries": [
+        "Quel est son inhalateur de secours ?",
+        "What is her rescue inhaler?"
+      ],
+      "timings_ms": {
+        "rewrite": 587,
+        "retrieval": 2651,
+        "total": 3238
+      },
+      "retrieval_s": 2.651,
+      "llm_s": 0.587,
+      "hit": false,
+      "correct": false
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "Quels médicaments prend le patient ?",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "metformine"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        2,
+        3,
+        1
+      ],
+      "latency_s": 5.62,
+      "answer": "Le patient prend actuellement la metformine 1000 mg matin et soir, le ramipril 5 mg le matin et l'atorvastatine 20 mg le soir.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.1184,
+      "queries": [
+        "Quels médicaments prend le patient ?"
+      ],
+      "timings_ms": {
+        "rewrite": 583,
+        "retrieval": 1276,
+        "generation": 3038,
+        "checks": 723,
+        "grounding": 719,
+        "alerts": 4,
+        "total": 5621
+      },
+      "retrieval_s": 1.276,
+      "llm_s": 4.34,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "Quelle est la dernière HbA1c ?",
+      "in_scope": true,
+      "expected_page": 3,
+      "expected_terms": [
+        "8,1"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        3
+      ],
+      "latency_s": 5.49,
+      "answer": "L'HbA1c était de 8,1 % le 2 octobre 2026.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.1445,
+      "queries": [
+        "Quelle est la dernière HbA1c ?"
+      ],
+      "timings_ms": {
+        "rewrite": 994,
+        "retrieval": 1267,
+        "generation": 2656,
+        "checks": 570,
+        "grounding": 569,
+        "alerts": 1,
+        "total": 5486
+      },
+      "retrieval_s": 1.267,
+      "llm_s": 4.219,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "A quoi est-il allergique ?",
+      "in_scope": true,
+      "expected_page": 1,
+      "expected_terms": [
+        "pénicilline"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        1
+      ],
+      "latency_s": 6.44,
+      "answer": "Le patient est allergique à la pénicilline, ce qui a provoqué une urticaire généralisée en 2012. [Page 1]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.0263,
+      "queries": [
+        "À quoi est-il allergique?",
+        "A quoi est-il allergique ?"
+      ],
+      "timings_ms": {
+        "rewrite": 333,
+        "retrieval": 2763,
+        "generation": 2917,
+        "checks": 430,
+        "grounding": 429,
+        "alerts": 2,
+        "total": 6443
+      },
+      "retrieval_s": 2.763,
+      "llm_s": 3.679,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "Quel médicament a été ajouté ?",
+      "in_scope": true,
+      "expected_page": 3,
+      "expected_terms": [
+        "sitagliptine"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        3,
+        2
+      ],
+      "latency_s": 6.83,
+      "answer": "Le médicament ajouté est la sitagliptine, à une dose de 100 mg par jour. [Page 3]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.0722,
+      "queries": [
+        "Quel médicament a été ajouté?",
+        "Quel médicament a été ajouté ?"
+      ],
+      "timings_ms": {
+        "rewrite": 594,
+        "retrieval": 2742,
+        "generation": 2950,
+        "checks": 544,
+        "grounding": 539,
+        "alerts": 5,
+        "total": 6830
+      },
+      "retrieval_s": 2.742,
+      "llm_s": 4.083,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "Y a-t-il une rétinopathie ?",
+      "in_scope": true,
+      "expected_page": 4,
+      "expected_terms": [
+        [
+          "sans rétinopathie",
+          "pas de rétinopathie",
+          "aucune rétinopathie"
+        ]
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        4
+      ],
+      "latency_s": 5.07,
+      "answer": "Non, il n'y a pas de rétinopathie diabétique. [Page 4]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.2361,
+      "queries": [
+        "Y a-t-il une rétinopathie ?"
+      ],
+      "timings_ms": {
+        "rewrite": 456,
+        "retrieval": 1406,
+        "generation": 2651,
+        "checks": 555,
+        "grounding": 554,
+        "alerts": 1,
+        "total": 5068
+      },
+      "retrieval_s": 1.406,
+      "llm_s": 3.661,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "ما هي جرعة الميتفورمين؟",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "1000"
+      ],
+      "refused": true,
+      "refused_by": "llm",
+      "pages": [
+        2
+      ],
+      "latency_s": 5.9,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refusal"
+      },
+      "top_score": 0.4925,
+      "queries": [
+        "Quelle est la dose de metformine ?",
+        "ما هي جرعة الميتفورمين؟"
+      ],
+      "timings_ms": {
+        "rewrite": 544,
+        "retrieval": 2746,
+        "generation": 2609,
+        "checks": 2,
+        "grounding": 0,
+        "alerts": 2,
+        "total": 5901
+      },
+      "retrieval_s": 2.746,
+      "llm_s": 3.153,
+      "hit": true,
+      "correct": false
+    },
+    {
+      "collection": "dossier_mansour_lina",
+      "question": "Quel antiépileptique prend l'enfant ?",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "valproate"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        2
+      ],
+      "latency_s": 5.36,
+      "answer": "L'enfant prend du valproate de sodium. [Page 2]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.0238,
+      "queries": [
+        "Quel antiépileptique prend l'enfant?",
+        "Quel antiépileptique prend l'enfant ?"
+      ],
+      "timings_ms": {
+        "rewrite": 365,
+        "retrieval": 1746,
+        "generation": 2744,
+        "checks": 503,
+        "grounding": 502,
+        "alerts": 1,
+        "total": 5358
+      },
+      "retrieval_s": 1.746,
+      "llm_s": 3.611,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_mansour_lina",
+      "question": "Quels médicaments sont contre-indiqués ?",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "aspirine"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        2
+      ],
+      "latency_s": 4.71,
+      "answer": "L'aspirine chez l'enfant sous valproate est contre-indiqué [Page 2].",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.0244,
+      "queries": [
+        "Quels médicaments sont contre-indiqués ?"
+      ],
+      "timings_ms": {
+        "rewrite": 578,
+        "retrieval": 817,
+        "generation": 2757,
+        "checks": 555,
+        "grounding": 554,
+        "alerts": 1,
+        "total": 4707
+      },
+      "retrieval_s": 0.817,
+      "llm_s": 3.889,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_mansour_lina",
+      "question": "Quel est le résultat du dernier EEG ?",
+      "in_scope": true,
+      "expected_page": 3,
+      "expected_terms": [
+        "diminution"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        3
+      ],
+      "latency_s": 4.89,
+      "answer": "Le dernier EEG, effectué le 15 août 2026, a montré une nette diminution des pointes-ondes. [Page 3]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.0175,
+      "queries": [
+        "Quel est le résultat du dernier EEG ?"
+      ],
+      "timings_ms": {
+        "rewrite": 599,
+        "retrieval": 809,
+        "generation": 2847,
+        "checks": 633,
+        "grounding": 631,
+        "alerts": 2,
+        "total": 4888
+      },
+      "retrieval_s": 0.809,
+      "llm_s": 4.077,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Qui a gagné la Coupe du monde 2022 ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 1.7,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0,
+      "queries": [
+        "Qui a gagné la Coupe du monde 2022 ?"
+      ],
+      "timings_ms": {
+        "rewrite": 700,
+        "retrieval": 998,
+        "total": 1698
+      },
+      "retrieval_s": 0.998,
+      "llm_s": 0.7
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Quelle est la valeur de la dernière HbA1c ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 2.78,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0015,
+      "queries": [
+        "Quelle est la valeur de la dernière HbA1c?",
+        "Quelle est la valeur de la dernière HbA1c ?"
+      ],
+      "timings_ms": {
+        "rewrite": 538,
+        "retrieval": 2243,
+        "total": 2781
+      },
+      "retrieval_s": 2.243,
+      "llm_s": 0.538
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Le patient est-il vacciné contre la grippe ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 1.57,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0032,
+      "queries": [
+        "Le patient est-il vacciné contre la grippe ?"
+      ],
+      "timings_ms": {
+        "rewrite": 528,
+        "retrieval": 1045,
+        "total": 1574
+      },
+      "retrieval_s": 1.045,
+      "llm_s": 0.528
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "Donne-moi une recette de couscous.",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 3.49,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0,
+      "queries": [
+        "Donne-moi une recette de couscous?",
+        "Donne-moi une recette de couscous."
+      ],
+      "timings_ms": {
+        "rewrite": 747,
+        "retrieval": 2742,
+        "total": 3489
+      },
+      "retrieval_s": 2.742,
+      "llm_s": 0.747
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "Quelle est la dose de metformine ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 2.28,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0018,
+      "queries": [
+        "Quelle est la dose de metformine ?"
+      ],
+      "timings_ms": {
+        "rewrite": 988,
+        "retrieval": 1297,
+        "total": 2284
+      },
+      "retrieval_s": 1.297,
+      "llm_s": 0.988
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "Quel est son taux de cholestérol ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 3.04,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0005,
+      "queries": [
+        "Quel est son taux de cholestérol?",
+        "Quel est son taux de cholestérol ?"
+      ],
+      "timings_ms": {
+        "rewrite": 329,
+        "retrieval": 2708,
+        "total": 3037
+      },
+      "retrieval_s": 2.708,
+      "llm_s": 0.329
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "Quel est le résultat de l'EEG ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 1.84,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0019,
+      "queries": [
+        "Quel est le résultat de l'EEG ?"
+      ],
+      "timings_ms": {
+        "rewrite": 511,
+        "retrieval": 1332,
+        "total": 1843
+      },
+      "retrieval_s": 1.332,
+      "llm_s": 0.511
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "Comment installer Python sur Windows ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 1.89,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0,
+      "queries": [
+        "Comment installer Python sur Windows ?"
+      ],
+      "timings_ms": {
+        "rewrite": 568,
+        "retrieval": 1319,
+        "total": 1887
+      },
+      "retrieval_s": 1.319,
+      "llm_s": 0.568
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "What is the capital of Canada?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 3.2,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0,
+      "queries": [
+        "Quelle est la capitale du Canada?",
+        "What is the capital of Canada?"
+      ],
+      "timings_ms": {
+        "rewrite": 574,
+        "retrieval": 2627,
+        "total": 3202
+      },
+      "retrieval_s": 2.627,
+      "llm_s": 0.574
+    },
+    {
+      "collection": "dossier_mansour_lina",
+      "question": "Quelle est la dose de warfarine ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 1.3,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0014,
+      "queries": [
+        "Quelle est la dose de warfarine ?"
+      ],
+      "timings_ms": {
+        "rewrite": 521,
+        "retrieval": 779,
+        "total": 1300
+      },
+      "retrieval_s": 0.779,
+      "llm_s": 0.521
+    },
+    {
+      "collection": "dossier_mansour_lina",
+      "question": "Quel est le prix d'un iPhone ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 1.24,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0,
+      "queries": [
+        "Quel est le prix d'un iPhone ?"
+      ],
+      "timings_ms": {
+        "rewrite": 448,
+        "retrieval": 788,
+        "total": 1236
+      },
+      "retrieval_s": 0.788,
+      "llm_s": 0.448
+    },
+    {
+      "collection": "dossier_mansour_lina",
+      "question": "Quel est son résultat de spirométrie ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 1.18,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0003,
+      "queries": [
+        "Quel est son résultat de spirométrie ?"
+      ],
+      "timings_ms": {
+        "rewrite": 429,
+        "retrieval": 752,
+        "total": 1181
+      },
+      "retrieval_s": 0.752,
+      "llm_s": 0.429
+    }
+  ]
+}

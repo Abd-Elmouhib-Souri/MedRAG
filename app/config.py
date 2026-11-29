@@ -41,13 +41,28 @@ SUMMARIES_DIR = os.getenv("SUMMARIES_DIR", os.path.join(DATA_DIR, "summaries"))
 UPLOADS_DIR   = os.getenv("UPLOADS_DIR", os.path.join(DATA_DIR, "uploads"))
 MODELS_DIR    = os.getenv("MODELS_DIR", os.path.join(DATA_DIR, "models"))
 
-# ── LLMs (Groq) ───────────────────────────────────────────────────────────────
-# MODEL_FAST rewrites queries and judges groundedness; MODEL_STRONG answers.
+# ── LLMs (Groq + optional local Ollama for generation) ────────────────────────
+# MODEL_FAST rewrites queries and judges groundedness (always on Groq);
+# generation ("strong") uses MODEL_STRONG on Groq or OLLAMA_MODEL when LLM_BACKEND=ollama.
 # Groq retires models regularly (llama3-8b-8192 in v2; llama-3.1-8b-instant and
 # llama-3.3-70b-versatile on 16 Aug 2026). Defaults follow Groq's recommended
 # replacements; check them with: python -m scripts.check_llm
+LLM_BACKEND  = os.getenv("LLM_BACKEND", "groq").strip().lower()  # "groq" (default) or "ollama"
 MODEL_FAST   = os.getenv("MODEL_FAST", "openai/gpt-oss-20b")
 MODEL_STRONG = os.getenv("MODEL_STRONG", "openai/gpt-oss-120b")
+
+# Local Ollama settings (used only when LLM_BACKEND == "ollama" for kind="strong").
+# num_ctx is set explicitly because Ollama silently truncates the prompt past its
+# default context window: 5 chunks of 600 chars + system instructions must fit in full.
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+OLLAMA_MODEL    = os.getenv("OLLAMA_MODEL", "llama3.2")
+OLLAMA_NUM_CTX  = _int("OLLAMA_NUM_CTX", 4096)   # context window tokens passed to Ollama
+OLLAMA_TIMEOUT  = _int("OLLAMA_TIMEOUT", 300)    # seconds per local CPU generation call
+
+
+def active_answer_model() -> str:
+    """Name of the generation model currently selected by LLM_BACKEND."""
+    return OLLAMA_MODEL if LLM_BACKEND == "ollama" else MODEL_STRONG
 
 # Language of the patient records. Queries are rewritten INTO this language for
 # retrieval (query translation), so an English or Arabic question still matches a

@@ -33,6 +33,7 @@ import os
 import platform
 import shutil
 import statistics
+import subprocess
 import time
 import unicodedata
 from pathlib import Path
@@ -269,13 +270,55 @@ def _os_name() -> str:
     return f"{platform.system()} {platform.release()}"
 
 
+def _nvidia_gpu() -> str | None:
+    """
+    GPU name and total VRAM read from nvidia-smi (best effort, never raises).
+    Torch may be a CPU-only build while a local server such as Ollama uses the NVIDIA GPU.
+    """
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],
+            text=True, timeout=3, stderr=subprocess.DEVNULL,
+        ).strip()
+        return out.splitlines()[0].strip() if out else None
+    except Exception:
+        return None
+
+
+def _ollama_placement() -> list[dict] | None:
+    """
+    Active model placement reported by GET {OLLAMA_BASE_URL}/api/ps at the end of a run
+    (name, size, size_vram, context_length), or None if unreachable (best effort, never raises).
+    """
+    try:
+        import requests
+        url = f"{config.OLLAMA_BASE_URL.rstrip('/')}/api/ps"
+        resp = requests.get(url, timeout=3)
+        resp.raise_for_status()
+        models = resp.json().get("models") or []
+        return [
+            {
+                "name": m.get("name"),
+                "size": m.get("size"),
+                "size_vram": m.get("size_vram"),
+                "context_length": m.get("context_length"),
+            }
+            for m in models
+        ]
+    except Exception:
+        return None
+
+
 def machine_info() -> dict:
-    """Where the LOCAL part (embeddings, BM25, reranker) ran. The LLMs run on Groq's servers."""
+    """Where the local pipeline ran: 'device' is the torch device (embeddings + reranker); 'gpu' comes from nvidia-smi."""
     import torch
     gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else None
     return {"os": _os_name(), "cpu": _cpu_name(),
             "logical_cores": os.cpu_count(), "ram_gb": _ram_gb(),
-            "device": f"GPU ({gpu})" if gpu else "CPU only", "python": platform.python_version(),
+            # "device" is the torch device used by embeddings and the cross-encoder reranker.
+            "device": f"GPU ({gpu})" if gpu else "CPU only",
+            "gpu": _nvidia_gpu(),
+            "python": platform.python_version(),
             "torch": torch.__version__}
 
 
@@ -345,11 +388,18 @@ def full_eval(questions: list[dict], sleep: float) -> dict:
         "answered_latency_p50_s": (round(_pct([r["latency_s"] for r in rows if not r["refused"]], 50), 2)
                                    if any(not r["refused"] for r in rows) else None),
     }
-    return {"settings": {"llm": config.MODEL_STRONG, "llm_fast": config.MODEL_FAST,
-                         "reranker": config.RERANKER_MODEL, "threshold": config.RELEVANCE_THRESHOLD,
-                         "embeddings": config.EMBEDDING_MODEL, "chunk_size": config.CHUNK_SIZE,
-                         "drug_class_expansion": config.DRUG_CLASS_EXPANSION, "machine": machine_info()},
-            "metrics": metrics, "rows": rows}
+    settings = {
+        "llm_backend": config.LLM_BACKEND,             # generation backend ("groq" or "ollama")
+        "llm_answer_model": config.active_answer_model(),  # generation model actually used
+        "llm": config.active_answer_model(), "llm_fast": config.MODEL_FAST,
+        "reranker": config.RERANKER_MODEL, "threshold": config.RELEVANCE_THRESHOLD,
+        "embeddings": config.EMBEDDING_MODEL, "chunk_size": config.CHUNK_SIZE,
+        "drug_class_expansion": config.DRUG_CLASS_EXPANSION, "machine": machine_info(),
+    }
+    if config.LLM_BACKEND == "ollama":
+        # Record how Ollama placed the model (VRAM vs system RAM, context_length) at the end of the run.
+        settings["ollama_placement"] = _ollama_placement()
+    return {"settings": settings, "metrics": metrics, "rows": rows}
 
 
 def write_markdown(result: dict, split: str, tag: str) -> None:
@@ -363,7 +413,9 @@ def write_markdown(result: dict, split: str, tag: str) -> None:
         + {"test": " — held-out questions, never used to tune the system.",
            "dev": " — the dev questions used for tuning (expect optimistic numbers).",
            "dev_classes": " — NEW dev questions naming a drug class, written before the drug-class fix."}[split], "",
-        f"Settings: LLM `{s['llm']}`, rewriting/judge `{s['llm_fast']}`, reranker `{s['reranker']}`, "
+        # Older results_*.json files only store "llm" (no "llm_backend" or "llm_answer_model").
+        f"Settings: backend `{s.get('llm_backend', 'groq')}`, LLM `{s.get('llm_answer_model', s['llm'])}`, "
+        f"rewriting/judge `{s['llm_fast']}`, reranker `{s['reranker']}`, "
         f"threshold {s['threshold']}, chunk size {s['chunk_size']}, "
         f"drug-class expansion {'on' if s['drug_class_expansion'] else 'off'}.", "",
         f"Machine (local part: embeddings, BM25, reranker): {s['machine']['cpu']}, {s['machine']['logical_cores']} "

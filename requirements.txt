@@ -5,6 +5,7 @@
 langchain-core==1.7.0            # tested
 langchain-community==0.4.2       # tested (BM25Retriever)
 langchain-groq==1.1.3            # tested
+langchain-ollama==1.2.0          # tested (local generation backend)
 langchain-chroma==1.1.0          # tested
 langchain-huggingface==1.2.3     # tested
 langchain-text-splitters==1.1.3  # tested

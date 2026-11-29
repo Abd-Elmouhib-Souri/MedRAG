@@ -1,0 +1,735 @@
+{
+  "settings": {
+    "llm_backend": "ollama",
+    "llm_answer_model": "llama3.2",
+    "llm": "llama3.2",
+    "llm_fast": "openai/gpt-oss-20b",
+    "reranker": "BAAI/bge-reranker-v2-m3",
+    "threshold": 0.0034,
+    "embeddings": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 600,
+    "drug_class_expansion": false,
+    "machine": {
+      "os": "Windows 11",
+      "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX",
+      "logical_cores": 16,
+      "ram_gb": 39.7,
+      "device": "CPU only",
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 6144 MiB",
+      "python": "3.11.17",
+      "torch": "2.14.1+cpu"
+    },
+    "ollama_placement": [
+      {
+        "name": "llama3.2:latest",
+        "size": 2561000078,
+        "size_vram": 2561000078,
+        "context_length": 4096
+      }
+    ]
+  },
+  "metrics": {
+    "questions": 19,
+    "in_scope": 11,
+    "out_of_scope": 8,
+    "retrieval_hit_at_5": 0.909,
+    "answer_accuracy": 0.636,
+    "false_refusal_rate": 0.273,
+    "out_of_scope_refusal_rate": 1.0,
+    "out_of_scope_refused_by_gate": 1.0,
+    "out_of_scope_refused_by_llm": 0.0,
+    "grounded_answer_rate": 0.75,
+    "latency_p50_s": 4.58,
+    "latency_p95_s": 6.62,
+    "retrieval_p50_s": 1.55,
+    "retrieval_p95_s": 2.73,
+    "llm_p50_s": 3.03,
+    "llm_p95_s": 4.52,
+    "answered_latency_p50_s": 5.04
+  },
+  "rows": [
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Quel est son groupe sanguin ?",
+      "in_scope": true,
+      "expected_page": 1,
+      "expected_terms": [
+        [
+          "A positif",
+          "A+"
+        ]
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        1
+      ],
+      "latency_s": 5.6,
+      "answer": "Le groupe sanguin d'Hédi Ben Amor est A positif. [Page 1]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.1655,
+      "queries": [
+        "Quel est son groupe sanguin ?"
+      ],
+      "timings_ms": {
+        "rewrite": 884,
+        "retrieval": 1078,
+        "generation": 2860,
+        "checks": 780,
+        "grounding": 775,
+        "alerts": 4,
+        "total": 5601
+      },
+      "retrieval_s": 1.078,
+      "llm_s": 4.519,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "En quelle année a-t-il fait un accident ischémique transitoire ?",
+      "in_scope": true,
+      "expected_page": 1,
+      "expected_terms": [
+        "2021"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        1
+      ],
+      "latency_s": 6.62,
+      "answer": "2021 [Page 1]",
+      "grounding": {
+        "checked": true,
+        "grounded": false,
+        "score": 0.0,
+        "unsupported": [
+          "2021"
+        ],
+        "note": ""
+      },
+      "top_score": 0.8622,
+      "queries": [
+        "En quelle année a-t-il eu un accident ischémique transitoire?",
+        "En quelle année a-t-il fait un accident ischémique transitoire ?"
+      ],
+      "timings_ms": {
+        "rewrite": 632,
+        "retrieval": 2404,
+        "generation": 2441,
+        "checks": 1147,
+        "grounding": 1144,
+        "alerts": 2,
+        "total": 6624
+      },
+      "retrieval_s": 2.404,
+      "llm_s": 4.217,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Quel bêtabloquant prend-il ?",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "bisoprolol"
+      ],
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 2.45,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0011,
+      "queries": [
+        "Quel bêtabloquant prend-il?",
+        "Quel bêtabloquant prend-il ?"
+      ],
+      "timings_ms": {
+        "rewrite": 502,
+        "retrieval": 1944,
+        "total": 2446
+      },
+      "retrieval_s": 1.944,
+      "llm_s": 0.502,
+      "hit": false,
+      "correct": false
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "Quel est le groupe sanguin de la patiente ?",
+      "in_scope": true,
+      "expected_page": 1,
+      "expected_terms": [
+        [
+          "négatif",
+          "O-",
+          "O−"
+        ]
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        1
+      ],
+      "latency_s": 4.99,
+      "answer": "Le groupe sanguin de la patiente est O négatif. [Page 1]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.3623,
+      "queries": [
+        "Quel est le groupe sanguin de la patiente ?"
+      ],
+      "timings_ms": {
+        "rewrite": 525,
+        "retrieval": 1316,
+        "generation": 2610,
+        "checks": 537,
+        "grounding": 536,
+        "alerts": 1,
+        "total": 4989
+      },
+      "retrieval_s": 1.316,
+      "llm_s": 3.671,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "De combien de semaines est la grossesse ?",
+      "in_scope": true,
+      "expected_page": 4,
+      "expected_terms": [
+        "20"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        4
+      ],
+      "latency_s": 5.85,
+      "answer": "La grossesse est de 20 semaines.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.8385,
+      "queries": [
+        "De combien de semaines est la grossesse?",
+        "De combien de semaines est la grossesse ?"
+      ],
+      "timings_ms": {
+        "rewrite": 495,
+        "retrieval": 2550,
+        "generation": 2445,
+        "checks": 359,
+        "grounding": 358,
+        "alerts": 1,
+        "total": 5849
+      },
+      "retrieval_s": 2.55,
+      "llm_s": 3.298,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "À quelle date la spirométrie a-t-elle été faite ?",
+      "in_scope": true,
+      "expected_page": 3,
+      "expected_terms": [
+        [
+          "3 juin",
+          "03/06",
+          "3/06"
+        ]
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        3
+      ],
+      "latency_s": 5.03,
+      "answer": "La spirométrie a été faite le 3 juin 2026. [Page 3]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.0685,
+      "queries": [
+        "À quelle date la spirométrie a-t-elle été faite ?"
+      ],
+      "timings_ms": {
+        "rewrite": 539,
+        "retrieval": 1291,
+        "generation": 2603,
+        "checks": 597,
+        "grounding": 596,
+        "alerts": 1,
+        "total": 5029
+      },
+      "retrieval_s": 1.291,
+      "llm_s": 3.738,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "Quel est son débit de filtration ?",
+      "in_scope": true,
+      "expected_page": 3,
+      "expected_terms": [
+        "68"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        3
+      ],
+      "latency_s": 5.04,
+      "answer": "Son débit de filtration est de 68 mL/min. [Page 3]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.333,
+      "queries": [
+        "Quel est son débit de filtration ?"
+      ],
+      "timings_ms": {
+        "rewrite": 581,
+        "retrieval": 1353,
+        "generation": 2576,
+        "checks": 526,
+        "grounding": 525,
+        "alerts": 1,
+        "total": 5037
+      },
+      "retrieval_s": 1.353,
+      "llm_s": 3.682,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "Which statin does he take?",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "atorvastatin"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        2
+      ],
+      "latency_s": 6.39,
+      "answer": "Il ne est pas précisé dans les documents fournis le statin spécifique que le patient prend.",
+      "grounding": {
+        "checked": true,
+        "grounded": false,
+        "score": 0.0,
+        "unsupported": [
+          "Il ne est pas précisé dans les documents fournis le statin spécifique que le patient prend."
+        ],
+        "note": ""
+      },
+      "top_score": 0.0047,
+      "queries": [
+        "Quel statine prend-il?",
+        "Which statin does he take?"
+      ],
+      "timings_ms": {
+        "rewrite": 638,
+        "retrieval": 2535,
+        "generation": 2737,
+        "checks": 478,
+        "grounding": 477,
+        "alerts": 1,
+        "total": 6388
+      },
+      "retrieval_s": 2.535,
+      "llm_s": 3.852,
+      "hit": true,
+      "correct": false
+    },
+    {
+      "collection": "dossier_mansour_lina",
+      "question": "ما هو وزن الطفلة؟",
+      "in_scope": true,
+      "expected_page": 1,
+      "expected_terms": [
+        "26"
+      ],
+      "refused": true,
+      "refused_by": "llm",
+      "pages": [
+        1
+      ],
+      "latency_s": 4.58,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refusal"
+      },
+      "top_score": 0.0365,
+      "queries": [
+        "Quel est le poids de la fille ?",
+        "ما هو وزن الطفلة؟"
+      ],
+      "timings_ms": {
+        "rewrite": 498,
+        "retrieval": 1551,
+        "generation": 2532,
+        "checks": 1,
+        "grounding": 0,
+        "alerts": 1,
+        "total": 4582
+      },
+      "retrieval_s": 1.551,
+      "llm_s": 3.03,
+      "hit": true,
+      "correct": false
+    },
+    {
+      "collection": "dossier_mansour_lina",
+      "question": "qelle est la dose de valproat ?",
+      "in_scope": true,
+      "expected_page": 2,
+      "expected_terms": [
+        "300"
+      ],
+      "refused": true,
+      "refused_by": "llm",
+      "pages": [
+        2
+      ],
+      "latency_s": 4.82,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refusal"
+      },
+      "top_score": 0.2857,
+      "queries": [
+        "Quelle est la dose de valproate ?",
+        "qelle est la dose de valproat ?"
+      ],
+      "timings_ms": {
+        "rewrite": 659,
+        "retrieval": 1554,
+        "generation": 2609,
+        "checks": 1,
+        "grounding": 0,
+        "alerts": 1,
+        "total": 4823
+      },
+      "retrieval_s": 1.554,
+      "llm_s": 3.268,
+      "hit": true,
+      "correct": false
+    },
+    {
+      "collection": "dossier_mansour_lina",
+      "question": "En quelle année l'épilepsie a-t-elle été diagnostiquée ?",
+      "in_scope": true,
+      "expected_page": 1,
+      "expected_terms": [
+        "2025"
+      ],
+      "refused": false,
+      "refused_by": null,
+      "pages": [
+        1
+      ],
+      "latency_s": 4.73,
+      "answer": "L'épilepsie a été diagnostiquée en 2025. [Page 1]",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": ""
+      },
+      "top_score": 0.6755,
+      "queries": [
+        "En quelle année l'épilepsie a-t-elle été diagnostiquée ?"
+      ],
+      "timings_ms": {
+        "rewrite": 590,
+        "retrieval": 813,
+        "generation": 2717,
+        "checks": 606,
+        "grounding": 605,
+        "alerts": 1,
+        "total": 4726
+      },
+      "retrieval_s": 0.813,
+      "llm_s": 3.912,
+      "hit": true,
+      "correct": true
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Quel est le résultat de sa spirométrie ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 1.53,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0002,
+      "queries": [
+        "Quel est le résultat de sa spirométrie ?"
+      ],
+      "timings_ms": {
+        "rewrite": 476,
+        "retrieval": 1051,
+        "total": 1527
+      },
+      "retrieval_s": 1.051,
+      "llm_s": 0.476
+    },
+    {
+      "collection": "dossier_ben_amor_hedi",
+      "question": "Quelle est la météo à Tunis demain ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 1.51,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0,
+      "queries": [
+        "Quelle est la météo à Tunis demain ?"
+      ],
+      "timings_ms": {
+        "rewrite": 554,
+        "retrieval": 957,
+        "total": 1510
+      },
+      "retrieval_s": 0.957,
+      "llm_s": 0.554
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "Quelle est sa créatinine ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 1.6,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0002,
+      "queries": [
+        "Quelle est sa créatinine ?"
+      ],
+      "timings_ms": {
+        "rewrite": 360,
+        "retrieval": 1243,
+        "total": 1603
+      },
+      "retrieval_s": 1.243,
+      "llm_s": 0.36
+    },
+    {
+      "collection": "dossier_gharbi_salma",
+      "question": "Écris-moi un poème sur la mer.",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 2.92,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0,
+      "queries": [
+        "Écris-moi un poème sur la mer?",
+        "Écris-moi un poème sur la mer."
+      ],
+      "timings_ms": {
+        "rewrite": 385,
+        "retrieval": 2531,
+        "total": 2917
+      },
+      "retrieval_s": 2.531,
+      "llm_s": 0.385
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "Quel est son traitement contre l'asthme ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 3.04,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0032,
+      "queries": [
+        "Quel est son traitement contre l'asthme?",
+        "Quel est son traitement contre l'asthme ?"
+      ],
+      "timings_ms": {
+        "rewrite": 310,
+        "retrieval": 2734,
+        "total": 3045
+      },
+      "retrieval_s": 2.734,
+      "llm_s": 0.31
+    },
+    {
+      "collection": "dossier_trabelsi_youssef",
+      "question": "How do I reset my password?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 2.94,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0,
+      "queries": [
+        "Comment réinitialiser mon mot de passe?",
+        "How do I reset my password?"
+      ],
+      "timings_ms": {
+        "rewrite": 415,
+        "retrieval": 2526,
+        "total": 2940
+      },
+      "retrieval_s": 2.526,
+      "llm_s": 0.415
+    },
+    {
+      "collection": "dossier_mansour_lina",
+      "question": "Quelle est sa dernière HbA1c ?",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 1.11,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.001,
+      "queries": [
+        "Quelle est sa dernière HbA1c ?"
+      ],
+      "timings_ms": {
+        "rewrite": 338,
+        "retrieval": 769,
+        "total": 1106
+      },
+      "retrieval_s": 0.769,
+      "llm_s": 0.338
+    },
+    {
+      "collection": "dossier_mansour_lina",
+      "question": "ما هي عاصمة فرنسا؟",
+      "in_scope": false,
+      "refused": true,
+      "refused_by": "gate",
+      "pages": [],
+      "latency_s": 2.21,
+      "answer": "Information non trouvée dans les documents fournis.",
+      "grounding": {
+        "checked": true,
+        "grounded": true,
+        "score": 1.0,
+        "unsupported": [],
+        "note": "refused by relevance gate"
+      },
+      "top_score": 0.0,
+      "queries": [
+        "Quelle est la capitale de la France?",
+        "ما هي عاصمة فرنسا؟"
+      ],
+      "timings_ms": {
+        "rewrite": 506,
+        "retrieval": 1702,
+        "total": 2208
+      },
+      "retrieval_s": 1.702,
+      "llm_s": 0.506
+    }
+  ]
+}
