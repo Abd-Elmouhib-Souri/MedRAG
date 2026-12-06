@@ -17,12 +17,35 @@ def test_affirmed_findings_raise_alerts(text, level, category):
 
 @pytest.mark.parametrize("text", [
     "Aucune allergie connue.",
+    "Pas d'allergie à la pénicilline.",
     "Pas d'interaction médicamenteuse retrouvée.",
     "No known drug interaction.",
     "Patient sans allergie.",
+    # "ni" keeps the negation active in the following coordinated item
+    "Aucune allergie aux AINS ni à la pénicilline",
 ])
 def test_negated_findings_do_not_alert(text):
-    assert detect_alerts(text).level == "AUCUNE"
+    result = detect_alerts(text)
+    assert not result.has_alert and result.level == "AUCUNE"
+
+
+@pytest.mark.parametrize("text, level, category", [
+    # Comma + contrast word: negation applies only to fever, not to allergy
+    ("Pas de fièvre, mais allergie à la pénicilline.", "CRITIQUE", "ALLERGIE"),
+    # Comma alone separates clauses
+    ("Pas de fièvre, allergie à la pénicilline.", "CRITIQUE", "ALLERGIE"),
+    # English contrast conjunction with an existing English keyword
+    ("No fever, but drug interaction with warfarin.", "CRITIQUE", "INTERACTION"),
+    # Semicolon separates clauses
+    ("Aucun antécédent cardiaque ; allergie à la pénicilline.", "CRITIQUE", "ALLERGIE"),
+    # Contrast word without comma still ends the negation scope
+    ("Pas de fièvre mais allergie à la pénicilline.", "CRITIQUE", "ALLERGIE"),
+    # Colon ends the negation scope
+    ("Pas de fièvre : allergie à la pénicilline.", "CRITIQUE", "ALLERGIE"),
+])
+def test_negation_stops_at_clause_boundary(text, level, category):
+    result = detect_alerts(text)
+    assert result.has_alert and result.level == level and category in result.categories
 
 
 def test_high_risk_drug_and_its_negation():

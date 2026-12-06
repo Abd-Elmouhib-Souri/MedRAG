@@ -116,11 +116,20 @@ def _upgrade_level(current: str, new: str) -> str:
 
 
 # Negation cues: "pas d'allergie", "aucune interaction", "no known allergy"...
-# A keyword preceded by one of these in the same sentence (within ~40
+# A keyword preceded by one of these in the same clause (within ~40
 # characters) is ignored, so a documented ABSENCE does not raise an alert.
+# Stopping at clause boundaries prevents a negation in an earlier clause
+# from suppressing a clinical alert (safety-first: avoid false negatives).
 NEGATION_RE = re.compile(
     r"\b(pas\s+d[e']|pas|aucun(e|s)?|sans|absence\s+d[e']|ni|non|jamais|n[ée]gati(f|ve)|"
-    r"no|not|without|denies|denied|negative\s+for)\b[^.;\n]{0,40}$",
+    r"no|not|without|denies|denied|negative\s+for)\b[^.,;:\n]{0,40}$",
+    re.IGNORECASE,
+)
+# Clause boundaries that terminate a preceding negation's scope:
+# comma, semicolon, colon, and FR/EN contrast conjunctions.
+CLAUSE_BOUNDARY_RE = re.compile(
+    r"[,;:]|\b(?:mais|cependant|toutefois|pourtant|par\s+contre|"
+    r"but|however|although|yet)\b",
     re.IGNORECASE,
 )
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?;\n])\s+")
@@ -131,12 +140,20 @@ def _keyword_regex(keyword: str) -> re.Pattern:
     return re.compile(r"(?<!\w)" + re.escape(keyword.lower()) + r"(?!\w)")
 
 
+def _clause_prefix(sentence: str, pos: int) -> str:
+    """Return the part of sentence[:pos] after the last clause boundary."""
+    # Only text inside the same clause can negate the keyword at `pos`;
+    # any earlier clause (e.g. "Pas de fièvre, mais ...") is discarded.
+    return CLAUSE_BOUNDARY_RE.split(sentence[:pos])[-1]
+
+
 def _affirmed(keyword: str, sentences: list[str]) -> bool:
-    """True if the keyword appears at least once WITHOUT a negation just before it."""
+    """True if the keyword appears at least once WITHOUT a negation in the same clause."""
     pattern = _keyword_regex(keyword)
     for sentence in sentences:
         for match in pattern.finditer(sentence):
-            if not NEGATION_RE.search(sentence[: match.start()]):
+            # Check negation only within the current clause (40-char window)
+            if not NEGATION_RE.search(_clause_prefix(sentence, match.start())):
                 return True
     return False
 
