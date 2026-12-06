@@ -3,9 +3,15 @@
 # MedRAG
 ### Trustworthy Retrieval-Augmented Generation for clinical records
 
-**Python 3.11** · **FastAPI** · **LangChain** · **ChromaDB + BM25** · **bge-reranker-v2-m3** · **Groq gpt-oss-120b** · **Streamlit**
+[![tests](https://github.com/Abd-Elmouhib-Souri/MedRAG/actions/workflows/tests.yml/badge.svg)](https://github.com/Abd-Elmouhib-Souri/MedRAG/actions/workflows/tests.yml) ![python](https://img.shields.io/badge/python-3.11-blue)
 
-Ask questions about patient records in French, English or Arabic. MedRAG answers **only** from the record, cites its pages, **refuses when the record does not contain the answer**, checks its own answer for unsupported sentences, and flags clinical risks.
+**Python 3.11** · **FastAPI** · **LangChain** · **ChromaDB + BM25** · **bge-reranker-v2-m3** · **Groq gpt-oss-120b** · **Ollama** (optional local generation) · **Streamlit**
+
+MedRAG answers questions about patient records (FR / EN / AR) with page citations and refuses when the record does not contain the answer.
+A cross-encoder relevance gate filters retrieved chunks and refuses out-of-scope questions **before calling the LLM**.
+Each answer is checked for sentences the record does not support, and rule-based clinical alerts flag risks such as allergies.
+On the held-out test set (fictional records, small benchmark): **10/11** correct answers, **8/8** unanswerable questions refused, **0** invented answers.
+Optional local generation via Ollama is compared on the same held-out test set (see [Local generation with Ollama (optional)](#local-generation-with-ollama-optional)).
 
 </div>
 
