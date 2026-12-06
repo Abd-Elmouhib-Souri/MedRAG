@@ -57,7 +57,7 @@ MODEL_STRONG = os.getenv("MODEL_STRONG", "openai/gpt-oss-120b")
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 OLLAMA_MODEL    = os.getenv("OLLAMA_MODEL", "llama3.2")
 OLLAMA_NUM_CTX  = _int("OLLAMA_NUM_CTX", 4096)   # context window tokens passed to Ollama
-OLLAMA_TIMEOUT  = _int("OLLAMA_TIMEOUT", 300)    # seconds per local CPU generation call
+OLLAMA_TIMEOUT  = _int("OLLAMA_TIMEOUT", 300)    # seconds per local generation call (Ollama, on GPU or CPU)
 
 
 def active_answer_model() -> str:
