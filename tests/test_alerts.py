@@ -23,10 +23,26 @@ def test_affirmed_findings_raise_alerts(text, level, category):
     "Patient sans allergie.",
     # "ni" keeps the negation active in the following coordinated item
     "Aucune allergie aux AINS ni à la pénicilline",
+    # English allergy negations (must stay silent once English keywords exist)
+    "No known allergy.",
+    "No allergies.",
+    "Patient denies any allergy.",
 ])
 def test_negated_findings_do_not_alert(text):
     result = detect_alerts(text)
     assert not result.has_alert and result.level == "AUCUNE"
+
+
+@pytest.mark.parametrize("text", [
+    # English allergy after a negated earlier clause
+    "No fever, but allergic to penicillin.",
+    # Direct English allergy phrasing
+    "The patient is allergic to penicillin.",
+    "Known allergy to iodine.",
+])
+def test_english_allergy_findings_raise_alerts(text):
+    result = detect_alerts(text)
+    assert result.has_alert and result.level == "CRITIQUE" and "ALLERGIE" in result.categories
 
 
 @pytest.mark.parametrize("text, level, category", [

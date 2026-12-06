@@ -33,6 +33,8 @@ ALERT_PATTERNS = {
             "allergie", "allergique", "anaphylaxie", "anaphylactique",
             "hypersensibilité", "intolérance", "réaction allergique",
             "urticaire", "choc anaphylactique",
+            # Réponses en anglais
+            "allergy", "allergies", "allergic", "anaphylaxis",
         ],
         "icon": "🚨"
     },
