@@ -17,7 +17,7 @@ Optional local generation via Ollama is compared on the same held-out test set (
 
 > All patient data in this repository is fictional and generated for testing. MedRAG is a research prototype, not a medical device.
 
-![MedRAG: a cited answer, then a refusal for a fact that is not in the record](docs/screenshots/demo.png)
+![MedRAG: a cited answer, then a refusal for a fact that is not in the record](docs/screenshots/demo.gif)
 
 *Above: "Quelle est la dernière HbA1c ?" is answered from page 3 and verified by the grounding check. "Quel est le résultat de l'EEG ?" is refused by the relevance gate: this patient has no EEG, and the LLM is never called.*
 
