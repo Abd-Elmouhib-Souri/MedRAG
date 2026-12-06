@@ -193,7 +193,7 @@ The first start downloads the embedding model (~470 MB) and the reranker (~2.3 G
 pytest
 ```
 
-The **38 tests** run offline, without an API key or model download (fake embeddings, LLM and reranker). They cover upload validation, injection quarantine, the relevance gate (an off-topic question is refused **and the LLM is never called**), the gate's resistance to a bad rewrite, the answer using the user's question, grounding, negation-aware alerts, rank fusion, the ChromaDB fallback, drug-class expansion and API errors. Key tests were mutation-checked: removing the protected behaviour makes them fail.
+The **60 tests** run offline, without an API key or model download (fake embeddings, LLM and reranker). They cover upload validation, injection quarantine, the relevance gate (an off-topic question is refused **and the LLM is never called**), the gate's resistance to a bad rewrite, the answer using the user's question, grounding, negation-aware alerts (negation limited to its own clause, French and English allergy terms), rank fusion, the ChromaDB fallback, drug-class expansion and API errors.
 
 ### 5. Reproduce the evaluation
 
@@ -263,6 +263,7 @@ tests/                  # pytest suite (offline)
 - Scanned PDFs (images without text) are not supported (no OCR).
 - Injection screening is pattern-based: it stops common attacks, not every possible one.
 - ChromaDB 1.5.9 can fail to open its vector index on Windows ("Nothing found on disk"); MedRAG then falls back to an exact in-memory search over the same chunks.
+- **Clinical alerts are rule-based.** A negation only applies inside its own clause (stopped by a comma, semicolon, colon or a word such as "mais"/"but"), so a missed allergy is less likely, at the cost of possible false alarms (e.g. "Ne présente pas, à ce jour, d'allergie" raises an alert). This trade-off is deliberate: a false alarm is safer than a missed allergy.
 
 ---
 
