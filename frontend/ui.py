@@ -257,7 +257,9 @@ div[data-testid="stExpander"] summary {
     padding:12px 16px; border-top:1px solid #eef4fa; margin-top:8px;
 }
 
-#MainMenu, footer, header { visibility:hidden; }
+/* Hide menu, deploy button and footer; keep header transparent so the sidebar toggle stays visible */
+#MainMenu, [data-testid="stMainMenu"], [data-testid="stAppDeployButton"], footer { visibility:hidden; }
+header[data-testid="stHeader"] { background:transparent; }
 </style>
 """, unsafe_allow_html=True)
 
