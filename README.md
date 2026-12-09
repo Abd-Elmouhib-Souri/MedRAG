@@ -152,6 +152,8 @@ Every choice below was measured on the **dev** questions; the test set was used 
 | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` (118M) | 0.838 | 73% | 140 ms |
 | **`BAAI/bge-reranker-v2-m3` (568M)** | **0.967** | **88%** | 1.3 s |
 
+*The reranker and chunk-size comparisons in this section come from exploratory dev runs whose raw outputs were not archived; the final gate calibration is archived in `eval/calibration.json`.*
+
 - MultiBERT was rejected: off-topic French questions scored 0.999 against medical chunks, and the **same (question, chunk) pair scored 0.0033 or 0.6675 depending on the other passages in the batch** (`scripts/diagnose_reranker.py`).
 - bge was adopted under a rule fixed **before** the run (≥ +5 points leave-one-out and p50 < 1.5 s). mmarco stays available as a ~10× faster option via `RERANKER_MODEL`.
 - With query translation and max scoring, the final gate reaches ROC-AUC 0.979 and leave-one-out balanced accuracy 93% on dev.
