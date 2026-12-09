@@ -597,7 +597,7 @@ with st.sidebar:
             st.session_state.alert_count = 0
             st.rerun()
 
-    st.markdown('<div class="sidebar-footer">Abd Elmouhib Souri · ESPRIM · 2025</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sidebar-footer">Abd Elmouhib Souri · ESPRIM · 2025–2026</div>', unsafe_allow_html=True)
 
 
 # ─── ZONE PRINCIPALE ──────────────────────────────────────────────────────────
